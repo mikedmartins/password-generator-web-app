@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
+import secrets
 import string
-import random
 
 app = Flask(__name__)
 
@@ -10,8 +10,14 @@ def index():
 
 @app.route('/gerar_senha', methods=['POST'])
 def gerar_senha():
-    tamanho = int(request.form['tamanho'])
-    tipo = int(request.form['tipo'])
+    try:
+        tamanho = int(request.form['tamanho'])
+        tipo = int(request.form['tipo'])
+    except (KeyError, ValueError):
+        return "Informe um tamanho e um tipo válidos.", 400
+
+    if not 1 <= tamanho <= 100:
+        return "O tamanho da senha deve ficar entre 1 e 100 caracteres.", 400
 
     if tipo == 1:
         valores = string.ascii_lowercase
@@ -22,13 +28,11 @@ def gerar_senha():
     elif tipo == 4:
         valores = string.ascii_letters + string.digits + string.punctuation
     else:
-        return "Digite uma alternativa válida."
+        return "Digite uma alternativa válida.", 400
 
-    senha = ''.join(random.choice(valores) for _ in range(tamanho))
+    senha = ''.join(secrets.choice(valores) for _ in range(tamanho))
 
     return render_template('senha.html', senha=senha)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=False)
-
-
