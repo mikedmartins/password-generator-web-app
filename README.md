@@ -1,13 +1,54 @@
-<h1 align="center">Aplicação Web de Geração de Senhas Aleatórias</h1>
+# Gerador de senhas (web)
 
-<h3>Imc telegram</h3>
+> Aplicação web em Flask que gera senhas aleatórias de acordo com o tamanho e o tipo de caracteres escolhidos, pronta para rodar em Docker.
 
-:hammer: Funcionalidades do projeto- `Geração de senhas aleatórias.
-<br><br>
-Este projeto é uma aplicação web para gerar senhas aleatórias com base nas preferências do usuário. Ele é executado em um ambiente Docker, o que permite uma fácil implantação e execução em diferentes sistemas operacionais. A aplicação foi desenvolvida usando o framework Flask em Python, juntamente com HTML, CSS (Bootstrap) e JavaScript (jQuery) para a criação da interface do usuário e manipulação dos elementos do formulário. O código também faz uso das bibliotecas string e random para gerar as senhas aleatórias com base nas escolhas do usuário. 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)
 
+## Funcionalidades
 
-	
-![Badge Concluído](http://img.shields.io/static/v1?label=STATUS&message=%20CONCLUÍDO&color=GREEN&style=for-the-badge)
+- Formulário para escolher o tamanho e o nível da senha (minúsculas, maiúsculas, números, caracteres especiais)
+- Página de resultado com a senha gerada
+- Imagem Docker para subir a aplicação em qualquer sistema
 
-<hr>
+## Tecnologias
+
+- Python 3 · Flask
+- HTML, CSS (Bootstrap) e JavaScript (jQuery)
+- Docker
+
+## Como executar
+
+Com Docker:
+
+```bash
+docker build -t gerador-senhas .
+docker run -p 5000:5000 gerador-senhas
+```
+
+Sem Docker:
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Acesse `http://localhost:5000`.
+
+## Estrutura
+
+```
+app.py            rotas Flask
+templates/        páginas HTML (formulário e resultado)
+static/css/       estilos
+Dockerfile        imagem da aplicação
+```
+
+Veja também a versão de terminal: [gerar-senha-python](https://github.com/mikedmartins/gerar-senha-python).
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
+
+---
+
+Feito por [Mike Martins](https://github.com/mikedmartins) · Fortaleza, CE
